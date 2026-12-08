@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A local stock ledger with transactional sales and clear, printable receipts."
+    />
+    <title>Inventory & Billing Manager</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong>LOCAL TOOLS / 03</strong><span>Free · No account needed</span>
+      </nav>
+      <h1>Keep stock and sales in step.</h1>
+      <p>
+        A local stock ledger with transactional sales and clear, printable
+        receipts.
+      </p>
+    </header>
+    <main>
+      <h2>Inventory & Billing Manager</h2>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <div id="stats" class="stats"></div>
+      <div class="grid">
+        <div>
+          <section class="panel">
+            <h2>New product</h2>
+            <form id="product-form">
+              <label for="sku">SKU</label
+              ><input
+                id="sku"
+                name="sku"
+                type="text"
+                maxlength="40"
+                required
+              /><label for="name">Product name</label
+              ><input id="name" name="name" type="text" required /><label
+                for="price"
+                >Unit price (INR)</label
+              ><input
+                id="price"
+                name="price"
+                type="number"
+                min="0.01"
+                max="1000000"
+                step="0.01"
+                required
+              /><label for="stock">Starting stock</label
+              ><input
+                id="stock"
+                name="stock"
+                type="number"
+                min="0"
+                max="1000000"
+                step="1"
+                required
+              /><button type="submit">Add product</button>
+            </form>
+          </section>
+          <section class="panel">
+            <h2>Record a sale</h2>
+            <form id="sale-form">
+              <label for="product_id">Product</label
+              ><select id="product_id" name="product_id" required></select
+              ><label for="quantity">Quantity</label
+              ><input
+                id="quantity"
+                name="quantity"
+                type="number"
+                min="1"
+                max="1000000"
+                step="1"
+                required
+              /><label for="customer">Customer name</label
+              ><input
+                id="customer"
+                name="customer"
+                type="text"
+                value="Walk-in"
+                required
+              /><button type="submit">Create receipt</button>
+            </form>
+          </section>
+        </div>
+        <div>
+          <section class="panel">
+            <h2>Stock room</h2>
+            <div id="list"></div>
+          </section>
+          <section class="panel">
+            <h2>Sales & receipts</h2>
+            <button id="export" class="secondary">Export sales JSON</button>
+            <div id="sales"></div>
+            <div id="receipt"></div>
+          </section>
+        </div>
+      </div>
+      <footer>
+        Runs on your computer. No API keys, subscriptions or remote assets.
+      </footer>
+    </main>
+  </body>
+</html>
