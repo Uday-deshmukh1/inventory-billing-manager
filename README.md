@@ -108,7 +108,7 @@ Demonstrate the main workflow, show one failure case, walk through a test, and e
 
 Educational ledger, not tax-compliant accounting software. One product per receipt, INR only, no tax, refunds or payment processing. Products can be restocked but not edited or deleted.
 
-This is a personal, local application. It has no cloud synchronization, accounts, telemetry or paid integrations. Source code deliberately has no explanatory comments; design explanations live in this README.
+This is a personal, local application. It has no cloud synchronization, accounts, telemetry or paid integrations.
 
 ## Troubleshooting
 
@@ -117,6 +117,10 @@ This is a personal, local application. It has no cloud synchronization, accounts
 - Save asks you to refresh: the server restarted; reload to get the new token.
 - Storage unavailable: check disk space and write access to the data folder.
 - Python missing: install Python 3.11+ and restart your terminal.
+
+## Review exercise
+
+Create a sample product, record its opening stock and issue an invoice. Compare stock before and after the sale and try a quantity exceeding availability. Explain how a transaction keeps stock and invoice records consistent.
 
 ## Possible next steps
 
